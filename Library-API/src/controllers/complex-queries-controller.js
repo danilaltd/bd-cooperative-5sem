@@ -286,6 +286,61 @@ const ComplexQueries = {
       next(e);
     }
   },
+
+  getCustom: async (req, res, next) => {
+    try {
+      const result = await pool.query(`
+          SELECT user.id, user.username, 
+            dense_rank() over (order by avg(r.rating) DESC) as place, 
+            round(avg(r.rating), 2) as rating, 
+            COUNT(*) as review_number
+        FROM user user
+              INNER JOIN review r ON r.user_id = user.id
+        GROUP BY user.id;
+
+      `);
+      res.json(result[0]);
+    } catch (e) {
+      next(e);
+    }
+  },
+
+  getCustom2: async (req, res, next) => {
+    try {
+      const result = await pool.query(`
+          SELECT b.title, COUNT(*) as count
+            FROM reading r INNER JOIN book b 
+            ON r.book_id = b.id
+          GROUP BY book_id
+          ORDER BY count DESC
+          LIMIT 1
+          ;
+
+      `);
+      res.json(result[0]);
+    } catch (e) {
+      next(e);
+    }
+  },
+
+
+  getCustom3: async (req, res, next) => {
+    try {
+      const result = await pool.query(`
+          SELECT u.id, at.name, MAX(a.timestamp) as timestamp, u.username
+          FROM action a
+                INNER JOIN action_type at ON a.action_type_id = at.id
+                LEFT JOIN user u ON a.user_id = u.id
+          GROUP BY u.id, at.id
+          HAVING at.name = 'LOG IN' OR at.name = 'LOG OUT' 
+          ;
+
+      `);
+      res.json(result[0]);
+    } catch (e) {
+      next(e);
+    }
+  },
 };
 
 module.exports = ComplexQueries;

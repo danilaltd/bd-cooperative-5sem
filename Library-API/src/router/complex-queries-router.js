@@ -16,5 +16,8 @@ router.get('/bookFilesWithFormats', controller.getBookFilesWithFormats);
 router.get('/authorsWithGenres', controller.getAuthorsWithGenres);
 router.get('/publishersRating', controller.getPublishersRating);
 router.get('/unionUserProfileAndAuthor', controller.getUnionUserProfileAndAuthor);
+router.get('/custom', controller.getCustom);
+router.get('/custom2', controller.getCustom2);
+router.get('/custom3', controller.getCustom3);
 
 module.exports = router;
